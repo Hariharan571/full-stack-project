@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Task Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-container">
+      <div class="auth-branding">
+        <div class="branding-content">
+          <div class="logo-large">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+          </div>
+          <h2>TaskFlow</h2>
+          <p>Manage your tasks efficiently and boost your productivity</p>
+        </div>
+      </div>
+
+      <div class="auth-form-container">
+        <div class="auth-form-content">
+          <h1>Create Account</h1>
+          <p class="auth-subtitle">Sign up to get started with TaskFlow</p>
+
+          <div id="registerError" class="error-message" style="display: none;"></div>
+
+          <form id="registerForm" class="auth-form" novalidate>
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input 
+                type="text" 
+                id="name" 
+                name="name"
+                class="form-control" 
+                placeholder="Enter your name"
+                required
+                autocomplete="name"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email"
+                class="form-control" 
+                placeholder="Enter your email"
+                required
+                autocomplete="email"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input 
+                type="password" 
+                id="password" 
+                name="password"
+                class="form-control" 
+                placeholder="Enter your password (min 6 characters)"
+                required
+                minlength="6"
+                autocomplete="new-password"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password</label>
+              <input 
+                type="password" 
+                id="confirmPassword" 
+                name="confirmPassword"
+                class="form-control" 
+                placeholder="Confirm your password"
+                required
+                autocomplete="new-password"
+              >
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              Sign Up
+            </button>
+          </form>
+
+          <p class="auth-footer">
+            Already have an account? 
+            <a href="login.html">Sign in</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Redirect if already logged in
+    if (isAuthenticated()) {
+      console.log('Already authenticated, redirecting to dashboard');
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+</body>
+</html>
